@@ -1,0 +1,23 @@
+services:
+  costco-watcher:
+    build: .
+    container_name: costco_watcher
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      # Global Settings
+      - COUNTRY_CODE=CA
+      - LOCALE=BC
+      - POSTAL_CODE=H0H0H0
+      - USER_AGENT=Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:148.0) Gecko/20100101 Firefox/148.0
+      - DEFAULT_INTERVAL=24
+      - LOG_LEVEL=INFO
+      
+      # SMTP Settings
+      - SMTP_SERVER=smtp.example.com
+      - SMTP_PORT=25
+      - FROM_EMAIL=costcowatcher@example.com
+      - DEFAULT_NOTIFY_EMAIL=me@example.com
+    restart: unless-stopped

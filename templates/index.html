@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Costco Inventory Watcher</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+        .status-INSTOCK { color: green; font-weight: bold; }
+        .status-NOSTOCK { color: red; }
+        .btn { padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 12px; }
+        .btn-check { background: #005da4; color: white; }
+        .btn-del { background: #e31837; color: white; }
+        a { color: black; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>Costco Watcher</h2>
+    <div class="card">
+        <h3>Add New Item</h3>
+        <form action="/add" method="post">
+            <input name="itemNumber" placeholder="Item #" required title="Costco Item Number (e.g. 123456)">
+            <input name="name" placeholder="Product Name" required title="Product Name">
+            <input name="interval" type="number" min="1" max="168" value="{{ config.interval }}" required title="Check Frequency in hours">
+            <input name="email" placeholder="Email Override" title="Email Override">
+            <button type="submit">Add Product</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <table>
+            <tr><th>Item</th><th>Status</th><th>Last Checked</th><th>Next Check</th><th>Actions</th></tr>
+            {% for p in products %}
+            <tr>
+                <td><a href="{{p.dynamic_url}}" target="_blank"><strong>{{ p.name }}</strong><br><small>{{ p.itemNumber }}</small></a></td>
+                <td class="status-{{p.last_status}}">{{ p.last_status }}</td>
+                <td>{{ p.last_check }}</td>
+                <td>{{ p.next_check }}</td>
+                <td>
+                    <a href="/check/{{p.id}}" class="btn btn-check">Check Now</a>
+                    <a href="/delete/{{p.id}}" class="btn btn-del">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
