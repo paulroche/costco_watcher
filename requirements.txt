@@ -2,3 +2,4 @@ flask
 tinydb
 apscheduler
 requests
+prometheus-client
